@@ -1,0 +1,21 @@
+{
+  "format_version": 1,
+  "version": 1,
+  "fields": {
+    "host": {
+      "type": "string",
+      "label": "Computer address",
+      "description": "The address the Bar Deck companion prints when it starts, for example 192.168.1.10:8765.",
+      "default": "",
+      "max_length": 40
+    },
+    "token": {
+      "type": "string",
+      "label": "Token",
+      "description": "The token the companion prints when it starts. It stops other people on the network from pressing your buttons.",
+      "default": "",
+      "max_length": 32,
+      "sensitive": true
+    }
+  }
+}

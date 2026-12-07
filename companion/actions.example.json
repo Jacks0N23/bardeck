@@ -1,0 +1,11 @@
+{
+  "actions": [
+    { "id": "claude-new", "label": "New Claude", "color": "#D97757", "type": "terminal", "target": "claude", "cwd": "~" },
+    { "id": "claude-resume", "label": "Resume Claude", "color": "#D97757", "type": "terminal", "target": "claude --continue", "cwd": "~" },
+    { "id": "terminal", "label": "Terminal", "color": "#FFFFFF", "type": "open", "target": "Terminal" },
+    { "id": "gmail", "label": "Mail", "color": "#EA4335", "type": "open", "target": "https://mail.google.com" },
+    { "id": "calendar", "label": "Calendar", "color": "#4285F4", "type": "open", "target": "https://calendar.google.com" },
+    { "id": "downloads", "label": "Downloads", "color": "#7FD1FF", "type": "open", "target": "~/Downloads" },
+    { "id": "lock", "label": "Lock screen", "color": "#FFD24A", "type": "shell", "target": "pmset displaysleepnow" }
+  ]
+}
