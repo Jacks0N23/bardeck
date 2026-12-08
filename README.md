@@ -49,7 +49,7 @@ The companion reads `~/.bar-deck/actions.json`. It creates the file from `compan
 | Field | Meaning |
 | --- | --- |
 | `id` | 1-32 letters, digits, `-` or `_`. The bar asks for an action by its id. |
-| `label` | What the bar shows: ASCII, up to 14 characters, 11 in big letters. |
+| `label` | What the bar shows: ASCII, up to 40 characters. A label wider than the screen scrolls. |
 | `color` | `#RRGGBB`, the stripe on the left of the screen. |
 | `type` | `open`: an app name, a URL or a path, as macOS `open` takes it. `terminal`: a new Terminal window that runs `target` (`"app": "iTerm"` for iTerm). `shell`: runs `target` in the background, without a window. |
 | `target` | The app, URL, path or command. |

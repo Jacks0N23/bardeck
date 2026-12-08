@@ -2,7 +2,7 @@
   "category": "productivity",
   "short_description": "A macro deck on your bar: turn the wheel, press OK, it runs on your computer.",
   "description": "Bar Deck turns the BUSY Bar into a macro deck for your computer. Turn the wheel to pick an action, press OK, and the small Bar Deck companion on your Mac runs it: start a new Claude Code session in a project, open an app, a site or a folder, or run a script. Start reloads the list, Back quits.\n\nNeeds the free Bar Deck companion (Node, no dependencies) running on your computer on the same network; setup is in the README. Your actions live in a file on your computer: the bar only sends an action's id, with a token, so nobody else on the network can make your computer run anything.",
-  "changelog": "First release: pick an action with the wheel, OK runs it on your computer through the Bar Deck companion. The companion now also takes ~ alone as the home folder, which the New Claude and Resume Claude examples use.",
+  "changelog": "First release: pick an action with the wheel, OK runs it on your computer through the Bar Deck companion. Long action names, up to 40 characters, scroll on both displays.",
   "screenshots": [
     "screenshots/front-7.png",
     "screenshots/front-8.png",

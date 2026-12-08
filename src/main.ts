@@ -4,6 +4,7 @@
  * The wheel goes through the actions the companion on your computer offers, OK runs the one on screen, Start reads
  * the list again, Back quits. The bar only names an action by its id; what it does is set on the computer.
  */
+import { textWidth } from "@busy-app/busy-lib";
 import { device } from "@shared/device";
 import { loadValues } from "@shared/settings";
 import manifest from "./appmeta/manifest.json";
@@ -12,6 +13,24 @@ const APP = manifest.id;
 
 /** The bar ends a request after 5 s without data; the companion answers at once, so this is only the first HTTP hop. */
 const RESULT_MS = 1500;
+/** A label longer than the screen scrolls; this keeps a label from taking much of the heap. */
+const MAX_LABEL = 40;
+/** Scrolling of a label that does not fit: pixels per minute, pause before the first pass and between passes. */
+const SCROLL = { scroll_rate: 1800, scroll_start_delay: 1000, scroll_repeat_delay: 2000 };
+
+/**
+ * A text that fits stays centered; one that does not gets a box of `width` and scrolls inside it.
+ * (A text with a box is drawn from the box's left edge, so a short one would no longer be centered.)
+ */
+function fitOrScroll(text: string, font: "bold" | "large", width: number): Record<string, unknown> {
+  let wide = text.length * 7 > width;
+  try {
+    wide = textWidth(text, font) > width;
+  } catch (err) {
+    report(err);
+  }
+  return wide ? { width, ...SCROLL } : {};
+}
 /** The list is read again this often while the app is open, so an edit of actions.json shows up by itself. */
 const REFRESH_MS = 5 * 60_000;
 /** Where the last list is kept, so the menu is there at once on the next launch. */
@@ -65,7 +84,7 @@ function parseActions(doc: unknown): Action[] {
   for (const item of list.slice(0, 24)) {
     const a = item as Partial<Action>;
     if (typeof a?.id !== "string" || !/^[A-Za-z0-9_-]{1,32}$/.test(a.id)) continue;
-    const label = typeof a.label === "string" && a.label ? a.label.replace(/[^\x20-\x7E]/g, "?").slice(0, 14) : a.id;
+    const label = typeof a.label === "string" && a.label ? a.label.replace(/[^\x20-\x7E]/g, "?").slice(0, MAX_LABEL) : a.id;
     const color = typeof a.color === "string" && /^#[0-9A-Fa-f]{6}$/.test(a.color) ? a.color : "#FFFFFF";
     out.push({ id: a.id, label, color });
   }
@@ -250,8 +269,10 @@ class App {
         id: "label",
         type: "text",
         text,
-        font: text.length > 11 ? "small" : "bold",
+        font: "bold",
         color: textColor,
+        // The box between the stripe and the corner dot; a text wider than it scrolls.
+        ...fitOrScroll(text, "bold", 64),
         x: 37,
         y: 7,
         align: "center",
@@ -277,7 +298,7 @@ class App {
   private back(title: string, sub: string): Element[] {
     return [
       { id: "b_name", type: "text", display: "back", text: "BAR DECK", font: "tiny", color: DIM, x: 74, y: 6, align: "center" },
-      { id: "b_title", type: "text", display: "back", text: title, font: title.length > 12 ? "bold" : "large", color: WHITE, x: 74, y: 40, align: "center" },
+      { id: "b_title", type: "text", display: "back", text: title, font: "large", color: WHITE, ...fitOrScroll(title, "large", 140), x: 74, y: 40, align: "center" },
       { id: "b_sub", type: "text", display: "back", text: sub, font: "small", color: DIM, x: 74, y: 70, align: "center" },
     ];
   }

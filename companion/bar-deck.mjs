@@ -23,7 +23,7 @@ const TOKEN_FILE = join(HOME_DIR, "token");
 const PORT = Number(process.env.BAR_DECK_PORT ?? 8765);
 /** The bar reads the list into a 128 KiB heap and draws on a 72 px screen: keep both small. */
 const MAX_ACTIONS = 24;
-const MAX_LABEL = 14;
+const MAX_LABEL = 40;
 
 function log(...args) {
   console.log(new Date().toISOString().slice(11, 19), ...args);
