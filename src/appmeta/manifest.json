@@ -2,7 +2,7 @@
   "format_version": 1,
   "id": "io.github.jacks0n23.bardeck",
   "name": "Bar Deck",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "api_version": "27.14.0",
   "description": "A macro deck for your BUSY Bar: pick an action with the wheel, press OK, and it runs on your computer.",
   "author": "Jacks0N23"

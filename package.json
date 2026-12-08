@@ -1,7 +1,7 @@
 {
   "name": "bar-deck",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "A macro deck for your BUSY Bar: pick an action with the wheel, press OK, and it runs on your computer.",
   "author": "Jacks0N23",
   "type": "module",

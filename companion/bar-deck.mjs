@@ -117,6 +117,7 @@ function runAction(action) {
 }
 
 function expandHome(p) {
+  if (p === "~") return homedir();
   return p.startsWith("~/") ? join(homedir(), p.slice(2)) : p;
 }
 
